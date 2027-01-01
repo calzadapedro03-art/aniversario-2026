@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra historia ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #17141a;
+  color: #fff3f0;
+  font-family: Georgia, serif;
+}
+
+/* PANTALLA DE CONTRASEÑA */
+.bloqueo {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at top, #2d2130 0%, #17141a 70%);
+  transition: opacity .45s ease, visibility .45s ease;
+}
+
+.bloqueo.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bloqueo-caja {
+  width: 100%;
+  max-width: 410px;
+  background: #231c24;
+  border: 1px solid #e9aebd55;
+  border-radius: 22px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+}
+
+.bloqueo-caja h2 {
+  font-size: 32px;
+  font-style: italic;
+  color: #f8d4de;
+  margin-bottom: 10px;
+}
+
+.bloqueo-caja p {
+  font-size: 15px;
+  color: #e4d8dc;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.bloqueo-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #e9aebd66;
+  background: #17141a;
+  color: #fff3f0;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 2px;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+.bloqueo-input:focus {
+  border-color: #e9aebd;
+}
+
+.bloqueo-error {
+  min-height: 20px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #ff9eb5;
+  margin-bottom: 12px;
+}
+
+.sacudir {
+  animation: sacudir .35s ease;
+}
+
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* BARRA SUPERIOR CON BOTONES */
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px;
+  background: rgba(23, 20, 26, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e9aebd33;
+}
+
+.menu a {
+  color: #f0cbd5;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: 1px solid #e9aebd44;
+  transition: .25s;
+}
+
+.menu a:hover, .menu a.activo {
+  background: #e9aebd;
+  color: #271b20;
+  border-color: #e9aebd;
+  font-weight: bold;
+}
+
+header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 90px 25px 40px;
+  background:
+    linear-gradient(#17141a88, #17141add),
+    url("fotos/portada.jpg") center/cover;
+}
+
+header h1 {
+  font-size: clamp(45px, 9vw, 85px);
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+header p {
+  font-size: 19px;
+  color: #f0cbd5;
+  margin-bottom: 25px;
+}
+
+/* RELOJ / CONTADOR EN VIVO */
+.contador-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(70px, 120px));
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 32px;
+}
+
+.contador-caja {
+  background: rgba(35, 28, 36, 0.85);
+  border: 1px solid #e9aebd55;
+  border-radius: 15px;
+  padding: 15px 10px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.35);
+}
+
+.contador-num {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: bold;
+  color: #f8d4de;
+}
+
+.contador-label {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e9aebd;
+  margin-top: 5px;
+}
+
+/* BOTONES DE ACCESO */
+.botones-extra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.boton {
+  display: inline-block;
+  background: #e9aebd;
+  color: #271b20;
+  text-decoration: none;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.boton:hover {
+  transform: scale(1.06);
+  background: #f8d4de;
+}
+
+.boton-secundario {
+  display: inline-block;
+  background: rgba(35, 28, 36, 0.88);
+  color: #f8d4de;
+  border: 1px solid #e9aebd88;
+  text-decoration: none;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.boton-secundario:hover {
+  transform: translateY(-2px);
+  background: #e9aebd;
+  color: #271b20;
+}
+
+@media (max-width: 500px) {
+  .contador-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bloqueo" id="bloqueo">
+  <form class="bloqueo-caja" id="form-clave">
+    <h2>Cofre secreto 🔐</h2>
+    <p>Pista: nuestra fecha de inicio (DDMMAAAA).</p>
+    <input
+      type="password"
+      class="bloqueo-input"
+      id="input-clave"
+      placeholder="Escribe la contraseña"
+      autocomplete="off"
+      required
+    >
+    <div class="bloqueo-error" id="error-clave"></div>
+    <button type="submit" class="boton" style="width:100%;">Entrar ❤️</button>
+  </form>
+</div>
+
+<nav class="menu">
+  <a href="index.html" class="activo">Inicio</a>
+  <a href="historia.html">Historia</a>
+  <a href="musica.html">Música</a>
+  <a href="cartas.html">Cartas</a>
+  <a href="juego.html">Juego</a>
+</nav>
+
+<header>
+  <h1>Nosotros ❤️</h1>
+  <p>Una historia que merece ser recordada...</p>
+
+  <div class="contador-grid">
+    <div class="contador-caja">
+      <span class="contador-num" id="dias">0</span>
+      <span class="contador-label">Días</span>
+    </div>
+    <div class="contador-caja">
+      <span class="contador-num" id="horas">00</span>
+      <span class="contador-label">Horas</span>
+    </div>
+    <div class="contador-caja">
+      <span class="contador-num" id="minutos">00</span>
+      <span class="contador-label">Minutos</span>
+    </div>
+    <div class="contador-caja">
+      <span class="contador-num" id="segundos">00</span>
+      <span class="contador-label">Segundos</span>
+    </div>
+  </div>
+
+  <div class="botones-extra">
+    <a href="historia.html" class="boton">Comenzar nuestro viaje</a>
+    <a href="musica.html" class="boton-secundario">🎶 Música</a>
+    <a href="cartas.html" class="boton-secundario">💌 Cartas</a>
+    <a href="juego.html" class="boton-secundario">🎮 Juego</a>
+  </div>
+</header>
+
+<script>
+// Cambia aquí vuestra clave si quieres otra
+const CLAVE_CORRECTA = "01012026";
+const bloqueo = document.getElementById("bloqueo");
+const formClave = document.getElementById("form-clave");
+const inputClave = document.getElementById("input-clave");
+const errorClave = document.getElementById("error-clave");
+
+if (sessionStorage.getItem("historia_desbloqueada") === "1") {
+  bloqueo.classList.add("oculto");
+}
+
+formClave.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const valor = inputClave.value.trim();
+
+  if (valor === CLAVE_CORRECTA) {
+    sessionStorage.setItem("historia_desbloqueada", "1");
+    bloqueo.classList.add("oculto");
+  } else {
+    errorClave.textContent = "Esa no es la clave... inténtalo otra vez.";
+    const caja = formClave;
+    caja.classList.remove("sacudir");
+    void caja.offsetWidth;
+    caja.classList.add("sacudir");
+    inputClave.value = "";
+    inputClave.focus();
+  }
+});
+
+// Reloj desde el 1 de enero de 2026
+const fechaInicio = new Date(2026, 0, 1, 0, 0, 0);
+
+function actualizarContador() {
+  const ahora = new Date();
+  let diferencia = Math.floor((ahora - fechaInicio) / 1000);
+  if (diferencia < 0) diferencia = 0;
+
+  const dias = Math.floor(diferencia / 86400);
+  const horas = Math.floor((diferencia % 86400) / 3600);
+  const minutos = Math.floor((diferencia % 3600) / 60);
+  const segundos = diferencia % 60;
+
+  document.getElementById("dias").textContent = dias;
+  document.getElementById("horas").textContent = String(horas).padStart(2, "0");
+  document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
+  document.getElementById("segundos").textContent = String(segundos).padStart(2, "0");
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+</script>
+
+</body>
+</html>

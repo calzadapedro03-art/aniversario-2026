@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra historia · 12 meses ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #17141a;
+  color: #fff3f0;
+  font-family: Georgia, serif;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 20px;
+  background: rgba(23, 20, 26, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e9aebd33;
+}
+
+.menu a {
+  color: #f0cbd5;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid #e9aebd44;
+  transition: .25s;
+}
+
+.menu a:hover, .menu a.activo {
+  background: #e9aebd;
+  color: #271b20;
+  border-color: #e9aebd;
+  font-weight: bold;
+}
+
+section {
+  padding: 70px 20px;
+  max-width: 1000px;
+  margin: auto;
+  text-align: center;
+}
+
+h2 {
+  font-size: 36px;
+  font-style: italic;
+  color: #e9aebd;
+  margin-bottom: 12px;
+}
+
+.subtitulo-contador {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #f0cbd5;
+  margin-bottom: 35px;
+}
+
+.intro {
+  font-size: 19px;
+  line-height: 1.9;
+  max-width: 700px;
+  margin: auto;
+}
+
+.timeline {
+  position: relative;
+  max-width: 750px;
+  margin: 0 auto;
+  padding-left: 30px;
+  border-left: 3px solid #e9aebd;
+  text-align: left;
+}
+
+.recuerdo {
+  position: relative;
+  background: #231c24;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 40px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: translateY(34px) scale(0.98);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1);
+}
+
+.recuerdo.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.recuerdo::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: 25px;
+  width: 16px;
+  height: 16px;
+  background: #e9aebd;
+  border-radius: 50%;
+  border: 3px solid #17141a;
+}
+
+.recuerdo .fecha {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #271b20;
+  background: #e9aebd;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.recuerdo h3 {
+  color: #f8d4de;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.recuerdo p {
+  line-height: 1.7;
+  color: #e4d8dc;
+  margin-bottom: 15px;
+}
+
+.recuerdo > img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.btn-album {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 9px 18px;
+  background: transparent;
+  color: #e9aebd;
+  border: 1px solid #e9aebd;
+  border-radius: 20px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn-album:hover {
+  background: #e9aebd;
+  color: #271b20;
+  font-weight: bold;
+}
+
+.fotos-extra {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.fotos-extra.abierto {
+  display: grid;
+}
+
+.fotos-extra img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.carta {
+  background: #29212a;
+  padding: 35px;
+  border-radius: 15px;
+  max-width: 700px;
+  margin: auto;
+  line-height: 2;
+  font-size: 18px;
+}
+
+footer {
+  padding: 45px 20px;
+  text-align: center;
+  color: #e9aebd;
+}
+
+@media (max-width: 600px) {
+  section { padding: 60px 20px; }
+  h2 { font-size: 30px; }
+  .timeline { padding-left: 22px; }
+  .recuerdo::before { left: -32px; }
+  .recuerdo { padding: 18px; }
+  .carta { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="menu">
+  <a href="index.html">Inicio</a>
+  <a href="historia.html" class="activo">Historia</a>
+  <a href="musica.html">Música</a>
+  <a href="cartas.html">Cartas</a>
+  <a href="juego.html">Juego</a>
+</nav>
+
+<section id="inicio">
+  <h2>Todo empezó contigo...</h2>
+  <p class="intro">
+    Nunca imaginé que una persona podría convertirse
+    en una parte tan importante de mi vida.
+    Aquí quiero guardar nuestros recuerdos,
+    nuestras aventuras, nuestras risas y cada momento
+    que ha hecho que nuestra historia sea única.
+    Esta página es para ti. ❤️
+  </p>
+</section>
+
+<section>
+  <h2>Nuestra línea cronológica</h2>
+  <p class="subtitulo-contador">12 meses · 12 momentos</p>
+
+  <div class="timeline">
+    <div class="recuerdo">
+      <span class="fecha">MES 1 · Enero 2026</span>
+      <h3>📍 Mes 1</h3>
+      <p>Escribe aquí vuestro recuerdo del primer mes.</p>
+      <img src="foto/enero/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Enero 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Enero 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/enero/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Enero 2">
+        <img src="foto/enero/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Enero 3">
+        <img src="foto/enero/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Enero 4">
+        <img src="foto/enero/WhatsApp Image 2026-12-31 at 17.17.34 (5).jpeg" alt="Enero 5">
+        <img src="foto/enero/WhatsApp Image 2026-12-31 at 17.17.34 (6).jpeg" alt="Enero 6">
+        <img src="foto/enero/WhatsApp Image 2026-12-31 at 17.17.34 (7).jpeg" alt="Enero 7">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 2 · Febrero 2026</span>
+      <h3>✨ Mes 2</h3>
+      <p>Escribe aquí vuestro recuerdo del segundo mes.</p>
+      <img src="foto/febrero/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Febrero 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Febrero 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/febrero/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Febrero 2">
+        <img src="foto/febrero/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Febrero 3">
+        <img src="foto/febrero/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Febrero 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 3 · Marzo 2026</span>
+      <h3>💫 Mes 3</h3>
+      <p>Escribe aquí vuestro recuerdo del tercer mes.</p>
+      <img src="foto/marzo/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Marzo 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Marzo 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/marzo/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Marzo 2">
+        <img src="foto/marzo/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Marzo 3">
+        <img src="foto/marzo/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Marzo 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 4 · Abril 2026</span>
+      <h3>🌷 Mes 4</h3>
+      <p>Escribe aquí vuestro recuerdo del cuarto mes.</p>
+      <img src="foto/abril/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Abril 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Abril 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/abril/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Abril 2">
+        <img src="foto/abril/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Abril 3">
+        <img src="foto/abril/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Abril 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 5 · Mayo 2026</span>
+      <h3>☀️ Mes 5</h3>
+      <p>Escribe aquí vuestro recuerdo del quinto mes.</p>
+      <img src="foto/mayo/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Mayo 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Mayo 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/mayo/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Mayo 2">
+        <img src="foto/mayo/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Mayo 3">
+        <img src="foto/mayo/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Mayo 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 6 · Junio 2026</span>
+      <h3>❤️ Mes 6</h3>
+      <p>Escribe aquí vuestro recuerdo del sexto mes.</p>
+      <img src="foto/junio/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Junio 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Junio 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/junio/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Junio 2">
+        <img src="foto/junio/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Junio 3">
+        <img src="foto/junio/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Junio 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 7 · Julio 2026</span>
+      <h3>🌍 Mes 7</h3>
+      <p>Escribe aquí vuestro recuerdo del séptimo mes.</p>
+      <img src="foto/julio/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Julio 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Julio 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/julio/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Julio 2">
+        <img src="foto/julio/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Julio 3">
+        <img src="foto/julio/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Julio 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 8 · Agosto 2026</span>
+      <h3>🎶 Mes 8</h3>
+      <p>Escribe aquí vuestro recuerdo del octavo mes.</p>
+      <img src="foto/agosto/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Agosto 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Agosto 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/agosto/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Agosto 2">
+        <img src="foto/agosto/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Agosto 3">
+        <img src="foto/agosto/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Agosto 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 9 · Septiembre 2026</span>
+      <h3>🍂 Mes 9</h3>
+      <p>Escribe aquí vuestro recuerdo del noveno mes.</p>
+      <img src="foto/septiembre/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Septiembre 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Septiembre 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/septiembre/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Septiembre 2">
+        <img src="foto/septiembre/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Septiembre 3">
+        <img src="foto/septiembre/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Septiembre 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 10 · Octubre 2026</span>
+      <h3>🌙 Mes 10</h3>
+      <p>Escribe aquí vuestro recuerdo del décimo mes.</p>
+      <img src="foto/octubre/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Octubre 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Octubre 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/octubre/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Octubre 2">
+        <img src="foto/octubre/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Octubre 3">
+        <img src="foto/octubre/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Octubre 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 11 · Noviembre 2026</span>
+      <h3>⭐ Mes 11</h3>
+      <p>Escribe aquí vuestro recuerdo del undécimo mes.</p>
+      <img src="foto/noviembre/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Noviembre 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Noviembre 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/noviembre/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Noviembre 2">
+        <img src="foto/noviembre/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Noviembre 3">
+        <img src="foto/noviembre/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Noviembre 4">
+      </div>
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 12 · Diciembre 2026</span>
+      <h3>🥂 Mes 12</h3>
+      <p>Escribe aquí vuestro recuerdo del duodécimo mes.</p>
+      <img src="foto/diciembre/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" alt="Diciembre 1">
+      <button class="btn-album" onclick="toggleAlbum(this)">Ver todas las fotos de Diciembre 📸</button>
+      <div class="fotos-extra">
+        <img src="foto/diciembre/WhatsApp Image 2026-12-31 at 17.17.34 (2).jpeg" alt="Diciembre 2">
+        <img src="foto/diciembre/WhatsApp Image 2026-12-31 at 17.17.34 (3).jpeg" alt="Diciembre 3">
+        <img src="foto/diciembre/WhatsApp Image 2026-12-31 at 17.17.34 (4).jpeg" alt="Diciembre 4">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Una carta para ti 💌</h2>
+
+  <div class="carta">
+    Mi amor:
+    <br><br>
+    Si estás leyendo esto, quiero que sepas lo importante
+    que eres para mí.
+    Gracias por cada sonrisa, cada abrazo, cada aventura
+    y cada pequeño momento que hemos compartido.
+    No sé qué nos espera en el futuro, pero sí sé que
+    quiero seguir creando recuerdos contigo.
+    <br><br>
+    Te quiero muchísimo.
+    <br><br>
+    Con todo mi amor ❤️
+  </div>
+</section>
+
+<footer>
+  Hecho con todo mi amor, para nosotros. ❤️
+  <br><br>
+  Nuestra historia no termina aquí...
+</footer>
+
+<script>
+const recuerdos = document.querySelectorAll(".recuerdo");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.15,
+  rootMargin: "0px 0px -40px 0px"
+});
+
+recuerdos.forEach((recuerdo) => observer.observe(recuerdo));
+
+function toggleAlbum(boton) {
+  const contenedor = boton.nextElementSibling;
+  const estaAbierto = contenedor.classList.toggle("abierto");
+
+  if (!boton.dataset.textoOriginal) {
+    boton.dataset.textoOriginal = boton.textContent;
+  }
+
+  boton.textContent = estaAbierto ? "Ocultar fotos ✕" : boton.dataset.textoOriginal;
+}
+</script>
+
+</body>
+</html>

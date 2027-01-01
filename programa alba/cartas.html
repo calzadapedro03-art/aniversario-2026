@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartas 💌</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #17141a;
+  color: #fff3f0;
+  font-family: Georgia, serif;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 20px;
+  background: rgba(23, 20, 26, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e9aebd33;
+}
+
+.menu a {
+  color: #f0cbd5;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid #e9aebd44;
+  transition: .25s;
+}
+
+.menu a:hover, .menu a.activo {
+  background: #e9aebd;
+  color: #271b20;
+  border-color: #e9aebd;
+  font-weight: bold;
+}
+
+main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 60px 20px 80px;
+  display: grid;
+  gap: 36px;
+}
+
+/* SOBRES */
+.sobre-wrap {
+  perspective: 1000px;
+}
+
+.sobre {
+  position: relative;
+  background: #231c24;
+  border: 1px solid #e9aebd44;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition: border-color .25s ease, transform .25s ease;
+}
+
+.sobre:hover {
+  border-color: #e9aebd99;
+}
+
+.sobre-tapa {
+  width: 100%;
+  min-height: 170px;
+  background: linear-gradient(160deg, #2d232e 0%, #211a22 100%);
+  border: none;
+  color: #e9aebd;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-size: 34px;
+  transition: background .25s ease;
+}
+
+.sobre-tapa::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  background: #2d232e;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  border-bottom: 1px solid #e9aebd33;
+  transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease;
+  transform-origin: top center;
+}
+
+.sello {
+  position: relative;
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #e9aebd;
+  color: #271b20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform .3s ease;
+}
+
+.sobre-tapa:hover .sello {
+  transform: scale(1.07);
+}
+
+.sobre-cuerpo {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height .55s ease, opacity .4s ease, padding .4s ease;
+  padding: 0 28px;
+  background: #29212a;
+}
+
+.sobre.abierto .sobre-tapa {
+  min-height: 64px;
+  padding: 12px 20px;
+}
+
+.sobre.abierto .sobre-tapa::before {
+  transform: rotateX(180deg);
+  opacity: 0;
+}
+
+.sobre.abierto .sobre-cuerpo {
+  max-height: 900px;
+  opacity: 1;
+  padding: 26px 28px 30px;
+  border-top: 1px solid #e9aebd33;
+}
+
+.carta-texto {
+  font-size: 18px;
+  line-height: 1.95;
+  color: #fff3f0;
+  white-space: pre-line;
+}
+
+.acciones-carta {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cerrar {
+  background: transparent;
+  color: #e9aebd;
+  border: 1px solid #e9aebd66;
+  border-radius: 20px;
+  padding: 7px 15px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn-cerrar:hover {
+  background: #e9aebd;
+  color: #271b20;
+  font-weight: bold;
+}
+
+/* APARTADO DE MOTIVOS */
+.separador {
+  border: none;
+  border-top: 1px solid #e9aebd33;
+  margin: 18px 0 6px;
+}
+
+.seccion-motivos {
+  text-align: center;
+}
+
+.sub-motivos {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #f0cbd5;
+  margin-bottom: 18px;
+}
+
+.tarjeta-motivo {
+  background: #231c24;
+  border: 1px solid #e9aebd44;
+  border-radius: 20px;
+  padding: 36px 26px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.tarjeta-motivo.cambiando {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.numero-motivo {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #271b20;
+  background: #e9aebd;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.texto-motivo {
+  font-size: 22px;
+  line-height: 1.6;
+  color: #fff3f0;
+  max-width: 600px;
+}
+
+.controles-motivos {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  background: transparent;
+  color: #e9aebd;
+  border: 1px solid #e9aebd77;
+  border-radius: 24px;
+  padding: 9px 18px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #e9aebd;
+  color: #271b20;
+  font-weight: bold;
+}
+
+.btn.principal {
+  background: #e9aebd;
+  color: #271b20;
+  font-weight: bold;
+  border-color: #e9aebd;
+}
+
+.btn.principal:hover {
+  background: #f4c6d2;
+}
+
+.btn.fav-activo {
+  background: #e9aebd33;
+  border-color: #e9aebd;
+  color: #fff3f0;
+}
+
+.lista-todos {
+  margin-top: 28px;
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+
+.lista-todos.visible {
+  display: grid;
+}
+
+.item-motivo {
+  background: #29212a;
+  border: 1px solid #e9aebd33;
+  border-radius: 14px;
+  padding: 15px;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+
+.item-motivo:hover {
+  border-color: #e9aebd;
+  transform: translateY(-2px);
+}
+
+.item-motivo span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #e9aebd;
+  margin-bottom: 6px;
+}
+
+.item-motivo p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #f3e6ea;
+}
+
+footer {
+  padding: 35px 20px 55px;
+  text-align: center;
+  color: #e9aebd;
+}
+
+@media (max-width: 600px) {
+  main { padding: 40px 16px 65px; gap: 26px; }
+  .sobre.abierto .sobre-cuerpo { padding: 20px 18px 24px; }
+  .carta-texto { font-size: 16.5px; }
+  .tarjeta-motivo { padding: 28px 18px; }
+  .texto-motivo { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="menu">
+  <a href="index.html">Inicio</a>
+  <a href="historia.html">Historia</a>
+  <a href="musica.html">Música</a>
+  <a href="cartas.html" class="activo">Cartas</a>
+  <a href="juego.html">Juego</a>
+</nav>
+
+<main>
+
+  <div class="sobre-wrap">
+    <div class="sobre">
+      <button class="sobre-tapa" type="button" onclick="toggleSobre(this)" aria-label="Abrir sobre">
+        <span class="sello">💌</span>
+      </button>
+      <div class="sobre-cuerpo">
+        <div class="carta-texto">Mi amor,
+
+Si estás leyendo esto es porque hoy me apetecía recordarte lo mucho que significas para mí. Gracias por cada rato juntos, por las risas tontas y por hacer que los días normales valgan la pena.
+
+Te quiero muchísimo.</div>
+        <div class="acciones-carta">
+          <button class="btn-cerrar" type="button" onclick="cerrarDesdeDentro(this)">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sobre-wrap">
+    <div class="sobre">
+      <button class="sobre-tapa" type="button" onclick="toggleSobre(this)" aria-label="Abrir sobre">
+        <span class="sello">❤️</span>
+      </button>
+      <div class="sobre-cuerpo">
+        <div class="carta-texto">Querida Alba.
+
+Gracias por este año a tu lado a sido maravilloso y lleno de emociones eres increible.</div>
+        <div class="acciones-carta">
+          <button class="btn-cerrar" type="button" onclick="cerrarDesdeDentro(this)">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sobre-wrap">
+    <div class="sobre">
+      <button class="sobre-tapa" type="button" onclick="toggleSobre(this)" aria-label="Abrir sobre">
+        <span class="sello">✨</span>
+      </button>
+      <div class="sobre-cuerpo">
+        <div class="carta-texto">Mi urtxintxa.
+
+Espero que podamos seguir mas tiempo juntos y que podamos hacer realidad nuestros sueños porque mi sueño mas deseado es hacerlo a tu lado.</div>
+        <div class="acciones-carta">
+          <button class="btn-cerrar" type="button" onclick="cerrarDesdeDentro(this)">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sobre-wrap">
+    <div class="sobre">
+      <button class="sobre-tapa" type="button" onclick="toggleSobre(this)" aria-label="Abrir sobre">
+        <span class="sello">🌙</span>
+      </button>
+      <div class="sobre-cuerpo">
+        <div class="carta-texto">Mi vida.
+
+Gracias por todos los detalles que has hecho todo este tiempo y regalos tambien me an encantado todos es una locura lo que piensa en mi y en como te desenbuelves haciendome todo que mas puedo pedir tengo una novia maravillosa .</div>
+        <div class="acciones-carta">
+          <button class="btn-cerrar" type="button" onclick="cerrarDesdeDentro(this)">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sobre-wrap">
+    <div class="sobre">
+      <button class="sobre-tapa" type="button" onclick="toggleSobre(this)" aria-label="Abrir sobre">
+        <span class="sello">🥂</span>
+      </button>
+      <div class="sobre-cuerpo">
+        <div class="carta-texto">Se me salen las lagrimas.
+
+muchas veces no puedo parar de pensar en ti y buscar la forma de hacerte feliz ya que es una cosa que llevo muy arajatabla que es tu felicidad espero estar haciendote feliz tanto en los buenos como en los malos momentos porque pienso estar siempre y mas si me necesitas ahunque haveces cuando te cabreas no quieras ni verme jejejjej gracias por hacerme tan feliz espero yo tambien estar haciendolo .</div>
+        <div class="acciones-carta">
+          <button class="btn-cerrar" type="button" onclick="cerrarDesdeDentro(this)">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="separador">
+
+  <section class="seccion-motivos" id="motivos">
+    <p class="sub-motivos" id="contadorFavoritos">0 favoritos guardados</p>
+
+    <div class="tarjeta-motivo" id="tarjetaMotivo">
+      <span class="numero-motivo" id="numeroMotivo">Motivo 1 / 20</span>
+      <p class="texto-motivo" id="textoMotivo"></p>
+    </div>
+
+    <div class="controles-motivos">
+      <button class="btn" type="button" onclick="anteriorMotivo()">← Anterior</button>
+      <button class="btn principal" type="button" onclick="aleatorioMotivo()">Otro motivo ✨</button>
+      <button class="btn" type="button" onclick="siguienteMotivo()">Siguiente →</button>
+      <button class="btn" type="button" id="btnFavMotivo" onclick="toggleFavMotivo()">♡ Guardar</button>
+      <button class="btn" type="button" id="btnTodosMotivos" onclick="toggleTodosMotivos()">Ver todos</button>
+    </div>
+
+    <div class="lista-todos" id="listaTodosMotivos"></div>
+  </section>
+
+</main>
+
+<footer>❤️</footer>
+
+<script>
+function toggleSobre(boton) {
+  const sobre = boton.closest(".sobre");
+  sobre.classList.toggle("abierto");
+}
+
+function cerrarDesdeDentro(boton) {
+  const sobre = boton.closest(".sobre");
+  sobre.classList.remove("abierto");
+}
+
+const MOTIVOS = [
+  "Por cómo se te ilumina la cara cuando algo te hace ilusión de verdad.",
+  "Porque hasta un plan de relax contigo me encanta.",
+  "Por las risas sin sentido que nos dan .",
+  "Por la paciencia que tienes cuando voy acelerado.",
+  "Por el olor de tu camiseta de cruz cuando me lo quedo.",
+  "Por cómo cuidas a la gente que quieres.",
+  "Por cada vuelta en coche poniendo música.",
+  "Por hacerme sentir en casa incluso lejos de casa.",
+  "Por tus manías, que ya son parte de mi rutina favorita.",
+  "Por los mensajes de buenos días que me cambian el chip.",
+  "Por cómo miras cuando estás intentando no reírte.",
+  "Por acompañarme en los días grises sin intentar arreglarlo todo a la fuerza.",
+  "Por las fotos improvisadas que salen borrosas pero son las mejores.",
+  "Por compartir las experiencia.",
+  "Por lo fácil que es hablar contigo de cualquier tontería.",
+  "Por cada viaje corto que se nos ha ido de las manos.",
+  "Por tu forma de pedir un abrazo sin decir palabra.",
+  "Por enseñarme sitios nuevos.",
+  "Por la complicidad de una mirada al otro lado de la sala.",
+  "Porque de todas las casualidades de año, tú fuiste la mejor."
+];
+
+const STORAGE_KEY_MOTIVOS = "motivos_fav_2026";
+let indiceMotivo = 0;
+
+function cargarFavsMotivos() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY_MOTIVOS)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function guardarFavsMotivos(favs) {
+  localStorage.setItem(STORAGE_KEY_MOTIVOS, JSON.stringify(favs));
+}
+
+function renderMotivo(animar = true) {
+  const tarjeta = document.getElementById("tarjetaMotivo");
+  const actualizar = () => {
+    document.getElementById("numeroMotivo").textContent = `Motivo ${indiceMotivo + 1} / ${MOTIVOS.length}`;
+    document.getElementById("textoMotivo").textContent = MOTIVOS[indiceMotivo];
+
+    const favs = cargarFavsMotivos();
+    const esFav = favs.includes(indiceMotivo);
+    const btnFav = document.getElementById("btnFavMotivo");
+    btnFav.textContent = esFav ? "♥ Guardado" : "♡ Guardar";
+    btnFav.classList.toggle("fav-activo", esFav);
+
+    document.getElementById("contadorFavoritos").textContent =
+      `${favs.length} ${favs.length === 1 ? "favorito guardado" : "favoritos guardados"}`;
+  };
+
+  if (!animar) {
+    actualizar();
+    return;
+  }
+  tarjeta.classList.add("cambiando");
+  setTimeout(() => {
+    actualizar();
+    tarjeta.classList.remove("cambiando");
+  }, 160);
+}
+
+function siguienteMotivo() {
+  indiceMotivo = (indiceMotivo + 1) % MOTIVOS.length;
+  renderMotivo();
+}
+
+function anteriorMotivo() {
+  indiceMotivo = (indiceMotivo - 1 + MOTIVOS.length) % MOTIVOS.length;
+  renderMotivo();
+}
+
+function aleatorioMotivo() {
+  if (MOTIVOS.length <= 1) return;
+  let nuevo = indiceMotivo;
+  while (nuevo === indiceMotivo) {
+    nuevo = Math.floor(Math.random() * MOTIVOS.length);
+  }
+  indiceMotivo = nuevo;
+  renderMotivo();
+}
+
+function toggleFavMotivo() {
+  const favs = cargarFavsMotivos();
+  const pos = favs.indexOf(indiceMotivo);
+  if (pos === -1) favs.push(indiceMotivo);
+  else favs.splice(pos, 1);
+  guardarFavsMotivos(favs);
+  renderMotivo(false);
+}
+
+function construirListaMotivos() {
+  const lista = document.getElementById("listaTodosMotivos");
+  const favs = cargarFavsMotivos();
+  lista.innerHTML = MOTIVOS.map((m, i) => `
+    <div class="item-motivo" onclick="irAMotivo(${i})">
+      <span>#${i + 1} ${favs.includes(i) ? "♥" : ""}</span>
+      <p>${m}</p>
+    </div>
+  `).join("");
+}
+
+function irAMotivo(i) {
+  indiceMotivo = i;
+  renderMotivo();
+  document.getElementById("motivos").scrollIntoView({ behavior: "smooth" });
+}
+
+function toggleTodosMotivos() {
+  const lista = document.getElementById("listaTodosMotivos");
+  const visible = lista.classList.toggle("visible");
+  document.getElementById("btnTodosMotivos").textContent = visible ? "Ocultar todos" : "Ver todos";
+  if (visible) construirListaMotivos();
+}
+
+renderMotivo(false);
+</script>
+
+</body>
+</html>

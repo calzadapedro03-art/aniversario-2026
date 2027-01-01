@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra historia ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #17141a;
+  color: #fff3f0;
+  font-family: Georgia, serif;
+}
+
+.volver {
+  display: inline-block;
+  margin: 25px 0 0 25px;
+  color: #e9aebd;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  border: 1px solid #e9aebd;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.volver:hover {
+  background: #e9aebd;
+  color: #271b20;
+}
+
+section {
+  padding: 70px 20px;
+  max-width: 1000px;
+  margin: auto;
+  text-align: center;
+}
+
+h2 {
+  font-size: 36px;
+  font-style: italic;
+  color: #e9aebd;
+  margin-bottom: 35px;
+}
+
+.intro {
+  font-size: 19px;
+  line-height: 1.9;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* LÍNEA TEMPORAL */
+.timeline {
+  position: relative;
+  max-width: 750px;
+  margin: 0 auto;
+  padding-left: 30px;
+  border-left: 3px solid #e9aebd;
+  text-align: left;
+}
+
+.recuerdo {
+  position: relative;
+  background: #231c24;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 40px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.recuerdo::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: 25px;
+  width: 16px;
+  height: 16px;
+  background: #e9aebd;
+  border-radius: 50%;
+  border: 3px solid #17141a;
+}
+
+.recuerdo .fecha {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #271b20;
+  background: #e9aebd;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.recuerdo h3 {
+  color: #f8d4de;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.recuerdo p {
+  line-height: 1.7;
+  color: #e4d8dc;
+  margin-bottom: 15px;
+}
+
+.recuerdo img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+/* GALERÍA */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.galeria img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.galeria img:hover {
+  transform: scale(1.03);
+}
+
+/* VÍDEOS */
+.video {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  border-radius: 15px;
+  margin: 15px auto 30px;
+}
+
+/* CARTA */
+.carta {
+  background: #29212a;
+  padding: 35px;
+  border-radius: 15px;
+  max-width: 700px;
+  margin: auto;
+  line-height: 2;
+  font-size: 18px;
+}
+
+footer {
+  padding: 45px 20px;
+  text-align: center;
+  color: #e9aebd;
+}
+
+@media (max-width: 600px) {
+  section { padding: 60px 20px; }
+  h2 { font-size: 30px; }
+  .timeline { padding-left: 22px; }
+  .recuerdo::before { left: -32px; }
+  .recuerdo { padding: 18px; }
+  .carta { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+<nav class="menu">
+  <a href="index.html">Inicio</a>
+  <a href="historia.html">Historia</a>
+  <a href="musica.html">Música</a>
+  <a href="cartas.html">Cartas</a>
+  <a href="juego.html">Juego</a>
+</nav>
+<a href="index.html" class="volver">← Volver a la portada</a>
+
+<section id="inicio">
+  <h2>Todo empezó contigo...</h2>
+  <p class="intro">
+    Nunca imaginé que una persona podría convertirse
+    en una parte tan importante de mi vida.
+    Aquí quiero guardar nuestros recuerdos,
+    nuestras aventuras, nuestras risas y cada momento
+    que ha hecho que nuestra historia sea única.
+    Esta página es para ti. ❤️
+  </p>
+</section>
+
+<section>
+  <h2>12 meses contigo ❤️</h2>
+
+  <div class="timeline">
+
+    <div class="recuerdo">
+      <span class="fecha">MES 1 · Fecha</span>
+      <h3>📍 Nuestro primer mes</h3>
+      <p>Cuenta aquí cómo empezó todo y vuestros primeros momentos...</p>
+      <img src="fotos/mes1.jpg" alt="Mes 1">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 2 · Fecha</span>
+      <h3>✨ Segundo mes</h3>
+      <p>Escribe aquí vuestro recuerdo favorito de este mes...</p>
+      <img src="fotos/mes2.jpg" alt="Mes 2">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 3 · Fecha</span>
+      <h3>💫 Tercer mes</h3>
+      <p>Escribe aquí vuestro recuerdo favorito de este mes...</p>
+      <img src="fotos/mes3.jpg" alt="Mes 3">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 4 · Fecha</span>
+      <h3>🌷 Cuarto mes</h3>
+      <p>Escribe aquí vuestro recuerdo favorito de este mes...</p>
+      <img src="fotos/mes4.jpg" alt="Mes 4">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 5 · Fecha</span>
+      <h3>☀️ Quinto mes</h3>
+      <p>Escribe aquí vuestro recuerdo favorito de este mes...</p>
+      <img src="fotos/mes5.jpg" alt="Mes 5">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 6 · Fecha</span>
+      <h3>❤️ Medio año juntos</h3>
+      <p>Escribe aquí lo que significó llegar a los 6 meses...</p>
+      <img src="fotos/mes6.jpg" alt="Mes 6">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 7 · Fecha</span>
+      <h3>🌍 Séptimo mes</h3>
+      <p>Escribe aquí vuestro recuerdo favorito de este mes...</p>
+      <img src="fotos/mes7.jpg" alt="Mes 7">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 8 · Fecha</span>
+      <h3>🎶 Octavo mes</h3>
+      <p>Escribe aquí vuestro recuerdo favorito de este mes...</p>
+      <img src="fotos/mes8.jpg" alt="Mes 8">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 9 · Fecha</span>
+      <h3>🍂 Noveno mes</h3>
+      <p>Escribe aquí vuestro recuerdo favorito de este mes...</p>
+      <img src="fotos/mes9.jpg" alt="Mes 9">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 10 · Fecha</span>
+      <h3>🌙 Décimo mes</h3>
+      <p>Escribe aquí vuestro recuerdo favorito de este mes...</p>
+      <img src="fotos/mes10.jpg" alt="Mes 10">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 11 · Fecha</span>
+      <h3>⭐ Undécimo mes</h3>
+      <p>Escribe aquí vuestro recuerdo favorito de este mes...</p>
+      <img src="fotos/mes11.jpg" alt="Mes 11">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">MES 12 · Fecha</span>
+      <h3>🥂 ¡Nuestro primer año!</h3>
+      <p>Un año entero creando recuerdos juntos, y los que nos quedan...</p>
+      <img src="fotos/mes12.jpg" alt="Mes 12">
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>Nuestros recuerdos 📸</h2>
+  <div class="galeria">
+    <img src="fotos/foto1.jpg" alt="Nuestro recuerdo 1">
+    <img src="fotos/foto2.jpg" alt="Nuestro recuerdo 2">
+    <img src="fotos/foto3.jpg" alt="Nuestro recuerdo 3">
+    <img src="fotos/foto4.jpg" alt="Nuestro recuerdo 4">
+  </div>
+</section>
+
+<section>
+  <h2>Momentos que volvería a vivir 🎬</h2>
+  <p style="margin-bottom: 20px;">Porque hay momentos que merecen reproducirse una y otra vez.</p>
+
+  <video class="video" controls>
+    <source src="videos/video1.mp4" type="video/mp4">
+    Tu navegador no puede reproducir este vídeo.
+  </video>
+
+  <video class="video" controls>
+    <source src="videos/video2.mp4" type="video/mp4">
+    Tu navegador no puede reproducir este vídeo.
+  </video>
+</section>
+
+<section>
+  <h2>Una carta para ti 💌</h2>
+
+  <div class="carta">
+    Mi amor:
+
+    <br><br>
+
+    Si estás leyendo esto, quiero que sepas lo importante
+    que eres para mí.
+
+    Gracias por cada sonrisa, cada abrazo, cada aventura
+    y cada pequeño momento que hemos compartido.
+
+    No sé qué nos espera en el futuro, pero sí sé que
+    quiero seguir creando recuerdos contigo.
+
+    <br><br>
+
+    Te quiero muchísimo.
+
+    <br><br>
+
+    Con todo mi amor ❤️
+  </div>
+</section>
+
+<footer>
+  Hecho con todo mi amor, para nosotros. ❤️
+  <br><br>
+  Nuestra historia no termina aquí...
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro viaje ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #17141a;
+  color: #fff3f0;
+  font-family: Georgia, serif;
+}
+
+.volver {
+  display: inline-block;
+  margin: 25px 0 0 25px;
+  color: #e9aebd;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  border: 1px solid #e9aebd;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.volver:hover {
+  background: #e9aebd;
+  color: #271b20;
+}
+
+section {
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin: auto;
+  text-align: center;
+}
+
+h2 {
+  font-size: 36px;
+  font-style: italic;
+  color: #e9aebd;
+  margin-bottom: 35px;
+}
+
+.intro {
+  font-size: 19px;
+  line-height: 1.9;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* LÍNEA TEMPORAL CON FOTOS */
+.timeline {
+  position: relative;
+  max-width: 750px;
+  margin: 0 auto;
+  padding-left: 30px;
+  border-left: 3px solid #e9aebd;
+  text-align: left;
+}
+
+.recuerdo {
+  position: relative;
+  background: #231c24;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 40px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Puntito brillante en la línea */
+.recuerdo::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: 25px;
+  width: 16px;
+  height: 16px;
+  background: #e9aebd;
+  border-radius: 50%;
+  border: 3px solid #17141a;
+}
+
+.recuerdo .fecha {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #271b20;
+  background: #e9aebd;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.recuerdo h3 {
+  color: #f8d4de;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.recuerdo p {
+  line-height: 1.7;
+  color: #e4d8dc;
+  margin-bottom: 15px;
+}
+
+.recuerdo img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+/* VÍDEOS */
+.video {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  border-radius: 15px;
+  margin: 15px auto 30px;
+}
+
+/* CARTA */
+.carta {
+  background: #29212a;
+  padding: 35px;
+  border-radius: 15px;
+  max-width: 700px;
+  margin: auto;
+  line-height: 2;
+  font-size: 18px;
+}
+
+footer {
+  padding: 45px 20px;
+  text-align: center;
+  color: #e9aebd;
+}
+
+@media (max-width: 600px) {
+  h2 { font-size: 30px; }
+  .timeline { padding-left: 22px; }
+  .recuerdo::before { left: -32px; }
+  .recuerdo { padding: 18px; }
+  .carta { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="volver">← Volver a la portada</a>
+
+<section>
+  <h2>Todo empezó contigo...</h2>
+  <p class="intro">
+    Nunca imaginé que una persona podría convertirse
+    en una parte tan importante de mi vida.
+    Aquí quiero guardar nuestros recuerdos,
+    nuestras aventuras, nuestras risas y cada momento
+    que ha hecho que nuestra historia sea única.
+    Esta página es para ti. ❤️
+  </p>
+</section>
+
+<section>
+  <h2>Nuestra línea del tiempo</h2>
+
+  <div class="timeline">
+
+    <div class="recuerdo">
+      <span class="fecha">DD / MM / AAAA</span>
+      <h3>📍 El día que nos conocimos</h3>
+      <p>Cuenta aquí cómo empezó todo...</p>
+      <img src="fotos/foto1.jpg" alt="El día que nos conocimos">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">DD / MM / AAAA</span>
+      <h3>❤️ Nuestro primer beso</h3>
+      <p>Describe cómo recuerdas aquel momento.</p>
+      <img src="fotos/foto2.jpg" alt="Nuestro primer beso">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">DD / MM / AAAA</span>
+      <h3>🌍 Nuestra primera aventura</h3>
+      <p>Cuenta ese viaje o experiencia que nunca olvidarás.</p>
+      <img src="fotos/foto3.jpg" alt="Nuestra primera aventura">
+    </div>
+
+    <div class="recuerdo">
+      <span class="fecha">HOY</span>
+      <h3>✨ Hasta el día de hoy</h3>
+      <p>Y seguimos escribiendo nuestra historia...</p>
+      <img src="fotos/foto4.jpg" alt="Hasta el día de hoy">
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>Momentos que volvería a vivir 🎬</h2>
+  <p style="margin-bottom: 20px;">Porque hay momentos que merecen reproducirse una y otra vez.</p>
+
+  <video class="video" controls>
+    <source src="videos/video1.mp4" type="video/mp4">
+    Tu navegador no puede reproducir este vídeo.
+  </video>
+
+  <video class="video" controls>
+    <source src="videos/video2.mp4" type="video/mp4">
+    Tu navegador no puede reproducir este vídeo.
+  </video>
+</section>
+
+<section>
+  <h2>Una carta para ti 💌</h2>
+
+  <div class="carta">
+    Mi amor:
+    <br><br>
+    Si estás leyendo esto, quiero que sepas lo importante
+    que eres para mí.
+    Gracias por cada sonrisa, cada abrazo, cada aventura
+    y cada pequeño momento que hemos compartido.
+    No sé qué nos espera en el futuro, pero sí sé que
+    quiero seguir creando recuerdos contigo.
+    <br><br>
+    Te quiero muchísimo.
+    <br><br>
+    Con todo mi amor ❤️
+  </div>
+</section>
+
+<footer>
+  Hecho con todo mi amor, para nosotros. ❤️
+  <br><br>
+  Nuestra historia no termina aquí...
+</footer>
+
+</body>
+</html>

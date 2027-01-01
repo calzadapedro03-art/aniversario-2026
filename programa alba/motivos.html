@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivos ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #17141a;
+  color: #fff3f0;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 20px;
+  background: rgba(23, 20, 26, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e9aebd33;
+}
+
+.menu a {
+  color: #f0cbd5;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid #e9aebd44;
+  transition: .25s;
+}
+
+.menu a:hover, .menu a.activo {
+  background: #e9aebd;
+  color: #271b20;
+  border-color: #e9aebd;
+  font-weight: bold;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 20px 80px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 36px;
+  font-style: italic;
+  color: #e9aebd;
+  margin-bottom: 10px;
+}
+
+.sub {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #f0cbd5;
+  margin-bottom: 34px;
+}
+
+.tarjeta-motivo {
+  background: #231c24;
+  border: 1px solid #e9aebd44;
+  border-radius: 20px;
+  padding: 42px 30px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.tarjeta-motivo.cambiando {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.numero-motivo {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #271b20;
+  background: #e9aebd;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.texto-motivo {
+  font-size: 24px;
+  line-height: 1.6;
+  color: #fff3f0;
+  max-width: 600px;
+}
+
+.controles {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  background: transparent;
+  color: #e9aebd;
+  border: 1px solid #e9aebd77;
+  border-radius: 24px;
+  padding: 10px 20px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #e9aebd;
+  color: #271b20;
+  font-weight: bold;
+}
+
+.btn.principal {
+  background: #e9aebd;
+  color: #271b20;
+  font-weight: bold;
+  border-color: #e9aebd;
+}
+
+.btn.principal:hover {
+  background: #f4c6d2;
+}
+
+.btn.fav-activo {
+  background: #e9aebd33;
+  border-color: #e9aebd;
+  color: #fff3f0;
+}
+
+.lista-todos {
+  margin-top: 44px;
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+
+.lista-todos.visible {
+  display: grid;
+}
+
+.item-motivo {
+  background: #29212a;
+  border: 1px solid #e9aebd33;
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+
+.item-motivo:hover {
+  border-color: #e9aebd;
+  transform: translateY(-2px);
+}
+
+.item-motivo span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #e9aebd;
+  margin-bottom: 6px;
+}
+
+.item-motivo p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #f3e6ea;
+}
+
+footer {
+  padding: 30px 20px 55px;
+  text-align: center;
+  color: #e9aebd;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .tarjeta-motivo { padding: 32px 20px; }
+  .texto-motivo { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="menu">
+  <a href="index.html">Inicio</a>
+  <a href="historia.html">Historia</a>
+  <a href="motivos.html" class="activo">Motivos</a>
+  <a href="cartas.html">Cartas</a>
+  <a href="juego.html">Juego</a>
+</nav>
+
+<main>
+  <h1>Motivos por los que tú</h1>
+  <p class="sub" id="contadorFavoritos">0 favoritos guardados</p>
+
+  <div class="tarjeta-motivo" id="tarjeta">
+    <span class="numero-motivo" id="numero">Motivo 1 / 20</span>
+    <p class="texto-motivo" id="texto"></p>
+  </div>
+
+  <div class="controles">
+    <button class="btn" type="button" onclick="anterior()">← Anterior</button>
+    <button class="btn principal" type="button" onclick="aleatorio()">Otro motivo ✨</button>
+    <button class="btn" type="button" onclick="siguiente()">Siguiente →</button>
+    <button class="btn" type="button" id="btnFav" onclick="toggleFav()">♡ Guardar</button>
+    <button class="btn" type="button" id="btnTodos" onclick="toggleTodos()">Ver todos</button>
+  </div>
+
+  <section class="lista-todos" id="listaTodos"></section>
+</main>
+
+<footer>Puedes editar o añadir los que quieras en el array <code>MOTIVOS</code>.</footer>
+
+<script>
+const MOTIVOS = [
+  "Por cómo se te ilumina la cara cuando algo te hace ilusión de verdad.",
+  "Porque hasta un plan de sofá contigo sabe a finde largo.",
+  "Por las risas sin sentido que nos dan en el peor momento.",
+  "Por la paciencia que tienes cuando voy acelerado.",
+  "Por el olor de tu jersey cuando me lo quedo.",
+  "Por cómo cuidas a la gente que quieres sin presumir de ello.",
+  "Por cada vuelta en coche poniendo música a medias.",
+  "Por hacerme sentir en casa incluso lejos de casa.",
+  "Por tus manías, que ya son parte de mi rutina favorita.",
+  "Por los mensajes de buenos días que me cambian el chip.",
+  "Por cómo miras cuando estás intentando no reírte.",
+  "Por acompañarme en los días grises sin intentar arreglarlo todo a la fuerza.",
+  "Por las fotos improvisadas que salen borrosas pero son las mejores.",
+  "Por compartir comida (casi) siempre.",
+  "Por lo fácil que es hablar contigo de cualquier tontería.",
+  "Por cada viaje corto que se nos ha ido de las manos.",
+  "Por tu forma de pedir un abrazo sin decir palabra.",
+  "Por enseñarme sitios nuevos y volver a los de siempre.",
+  "Por la complicidad de una mirada al otro lado de la sala.",
+  "Porque de todas las casualidades de 2026, tú fuiste la mejor."
+];
+
+const STORAGE_KEY = "motivos_fav_2026";
+let indice = 0;
+
+function cargarFavs() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function guardarFavs(favs) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(favs));
+}
+
+function render(animar = true) {
+  const tarjeta = document.getElementById("tarjeta");
+  const actualizar = () => {
+    document.getElementById("numero").textContent = `Motivo ${indice + 1} / ${MOTIVOS.length}`;
+    document.getElementById("texto").textContent = MOTIVOS[indice];
+
+    const favs = cargarFavs();
+    const esFav = favs.includes(indice);
+    const btnFav = document.getElementById("btnFav");
+    btnFav.textContent = esFav ? "♥ Guardado" : "♡ Guardar";
+    btnFav.classList.toggle("fav-activo", esFav);
+
+    document.getElementById("contadorFavoritos").textContent =
+      `${favs.length} ${favs.length === 1 ? "favorito guardado" : "favoritos guardados"}`;
+  };
+
+  if (!animar) {
+    actualizar();
+    return;
+  }
+  tarjeta.classList.add("cambiando");
+  setTimeout(() => {
+    actualizar();
+    tarjeta.classList.remove("cambiando");
+  }, 160);
+}
+
+function siguiente() {
+  indice = (indice + 1) % MOTIVOS.length;
+  render();
+}
+
+function anterior() {
+  indice = (indice - 1 + MOTIVOS.length) % MOTIVOS.length;
+  render();
+}
+
+function aleatorio() {
+  if (MOTIVOS.length <= 1) return;
+  let nuevo = indice;
+  while (nuevo === indice) {
+    nuevo = Math.floor(Math.random() * MOTIVOS.length);
+  }
+  indice = nuevo;
+  render();
+}
+
+function toggleFav() {
+  const favs = cargarFavs();
+  const pos = favs.indexOf(indice);
+  if (pos === -1) favs.push(indice);
+  else favs.splice(pos, 1);
+  guardarFavs(favs);
+  render(false);
+}
+
+function construirLista() {
+  const lista = document.getElementById("listaTodos");
+  const favs = cargarFavs();
+  lista.innerHTML = MOTIVOS.map((m, i) => `
+    <div class="item-motivo" onclick="irA(${i})">
+      <span>#${i + 1} ${favs.includes(i) ? "♥" : ""}</span>
+      <p>${m}</p>
+    </div>
+  `).join("");
+}
+
+function irA(i) {
+  indice = i;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleTodos() {
+  const lista = document.getElementById("listaTodos");
+  const visible = lista.classList.toggle("visible");
+  document.getElementById("btnTodos").textContent = visible ? "Ocultar todos" : "Ver todos";
+  if (visible) construirLista();
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") siguiente();
+  if (e.key === "ArrowLeft") anterior();
+  if (e.code === "Space" && document.activeElement.tagName !== "BUTTON") {
+    e.preventDefault();
+    aleatorio();
+  }
+});
+
+render(false);
+</script>
+
+</body>
+</html>

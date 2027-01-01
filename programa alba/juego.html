@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juegos · Nosotros 🎮</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #17141a;
+  color: #fff3f0;
+  font-family: Georgia, serif;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 20px;
+  background: rgba(23, 20, 26, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e9aebd33;
+}
+
+.menu a {
+  color: #f0cbd5;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.menu a:hover, .menu a.activo {
+  background: #e9aebd;
+  color: #271b20;
+  font-weight: bold;
+}
+
+section {
+  padding: 60px 20px;
+  max-width: 780px;
+  margin: auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  font-style: italic;
+  color: #e9aebd;
+  margin-bottom: 10px;
+}
+
+.sub {
+  color: #e4d8dc;
+  font-size: 17px;
+  margin-bottom: 26px;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  background: #231c24;
+  border: 1px solid #e9aebd33;
+  border-radius: 999px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tab-btn {
+  background: transparent;
+  color: #f0cbd5;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.tab-btn.activo {
+  background: #e9aebd;
+  color: #271b20;
+  font-weight: bold;
+}
+
+.caja-juego {
+  background: #231c24;
+  border: 1px solid #e9aebd44;
+  border-radius: 18px;
+  padding: 32px 24px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.activo {
+  display: block;
+}
+
+.progreso {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #e9aebd;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.pregunta-txt {
+  font-size: 23px;
+  color: #f8d4de;
+  margin-bottom: 22px;
+  line-height: 1.4;
+}
+
+.opciones {
+  display: grid;
+  gap: 12px;
+}
+
+.opcion-btn {
+  background: #2e2530;
+  color: #fff3f0;
+  border: 1px solid #e9aebd44;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.opcion-btn:hover:not(:disabled) {
+  background: #3d3140;
+  border-color: #e9aebd;
+}
+
+.opcion-btn.bien {
+  background: #2f5e4e;
+  border-color: #7ee2b8;
+  color: #fff;
+}
+
+.opcion-btn.mal {
+  background: #6b2d3b;
+  border-color: #ff8fa3;
+  color: #fff;
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 20px;
+  background: #e9aebd;
+  color: #271b20;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.boton:hover {
+  transform: scale(1.04);
+  background: #f8d4de;
+}
+
+.boton-ghost {
+  background: transparent;
+  color: #f8d4de;
+  border: 1px solid #e9aebd88;
+}
+
+.boton-ghost:hover {
+  background: #2e2530;
+  color: #fff3f0;
+}
+
+.resultado-num {
+  font-size: 52px;
+  color: #f8d4de;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.resultado-msg {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #e4d8dc;
+}
+
+/* MINIJUEGO ATRAPA CORAZONES */
+.hud {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  color: #f8d4de;
+  margin-bottom: 16px;
+}
+
+.arena {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  background: radial-gradient(circle at top, #2d2130 0%, #17141a 78%);
+  border: 1px solid #e9aebd55;
+  border-radius: 16px;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.objetivo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  font-size: 38px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s ease;
+}
+
+.objetivo:active {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.overlay-arena {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 20, 26, 0.78);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  gap: 10px;
+}
+
+.overlay-arena.oculto {
+  display: none;
+}
+
+/* ROMPECABEZAS 3x3 */
+.puzle-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.puzle-tablero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  width: min(360px, 100%);
+  aspect-ratio: 1 / 1;
+  background: #17141a;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid #e9aebd66;
+}
+
+.pieza {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #2e2530;
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  color: #fff3f0;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+
+.pieza:hover:not(.hueco) {
+  transform: scale(0.97);
+  box-shadow: 0 0 0 2px #e9aebd;
+}
+
+.pieza.hueco {
+  background: #231c24;
+  cursor: default;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.puzle-controles {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.puzle-pista {
+  display: none;
+  width: 150px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e9aebd88;
+}
+
+.puzle-pista.visible {
+  display: block;
+}
+
+.puzle-estado {
+  min-height: 24px;
+  font-size: 16px;
+  color: #f8d4de;
+}
+
+/* MASCOTA POU */
+.pou-wrap {
+  max-width: 420px;
+  margin: auto;
+}
+
+.pou-estado-txt {
+  color: #f8d4de;
+  font-size: 16px;
+  margin-bottom: 18px;
+  min-height: 24px;
+}
+
+.pou-escenario {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, #362738, #17141a 75%);
+  border: 2px solid #e9aebd66;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pou-img {
+  width: 84%;
+  height: 84%;
+  object-fit: cover;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .25s ease, filter .35s ease;
+  animation: respirar 2.6s ease-in-out infinite;
+}
+
+@keyframes respirar {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.04, 0.97) translateY(-4px); }
+}
+
+.pou-img.comer { animation: comer .45s ease 2; }
+
+@keyframes comer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14, 0.9); }
+}
+
+.pou-img.enfadado {
+  animation: sacudir .35s ease 2;
+  filter: saturate(0.75) contrast(1.08);
+}
+
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.pou-img.dormido {
+  filter: brightness(0.55) saturate(0.7);
+}
+
+.pou-barras {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 20px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.pou-barra-fila {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: #f0cbd5;
+}
+
+.pou-barra {
+  height: 10px;
+  background: #17141a;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #e9aebd33;
+}
+
+.pou-barra > div {
+  height: 100%;
+  background: #e9aebd;
+  width: 80%;
+  transition: width .3s ease;
+}
+
+.pou-acciones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+
+<nav class="menu">
+  <a href="index.html">Inicio</a>
+  <a href="historia.html">Historia</a>
+  <a href="musica.html">Música</a>
+  <a href="cartas.html">Cartas</a>
+  <a href="juego.html" class="activo">Juego</a>
+</nav>
+
+<section>
+  <h1>Zona de juegos 🎮</h1>
+  <p class="sub">Elige un modo para pasar el rato.</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn activo" role="tab" data-modo="test" onclick="cambiarTab('test')">Test de pareja</button>
+    <button type="button" class="tab-btn" role="tab" data-modo="atrapa" onclick="cambiarTab('atrapa')">Atrapa corazones ❤️</button>
+    <button type="button" class="tab-btn" role="tab" data-modo="puzle" onclick="cambiarTab('puzle')">Puzle 3x3 🧩</button>
+    <button type="button" class="tab-btn" role="tab" data-modo="pou" onclick="cambiarTab('pou')">Mascota 🐾</button>
+  </div>
+
+  <div class="caja-juego">
+    <!-- MODO 1: TEST -->
+    <div class="panel activo" id="panel-test">
+      <div id="juego-test">
+        <div class="progreso" id="progreso"></div>
+        <h2 class="pregunta-txt" id="pregunta"></h2>
+        <div class="opciones" id="opciones"></div>
+        <button type="button" class="boton" id="btn-siguiente" style="display:none;" onclick="siguientePregunta()">Siguiente</button>
+      </div>
+    </div>
+
+    <!-- MODO 2: MINIJUEGO -->
+    <div class="panel" id="panel-atrapa">
+      <div class="hud">
+        <div>Puntos: <strong id="puntos">0</strong></div>
+        <div>Tiempo: <strong id="tiempo">20</strong>s</div>
+        <div>Récord: <strong id="record">0</strong></div>
+      </div>
+
+      <div class="arena" id="arena">
+        <div class="overlay-arena" id="overlay-arena">
+          <h2 style="color:#f8d4de;font-size:24px;font-style:italic;">Atrapa los ❤️</h2>
+          <p id="msg-arena" style="color:#e4d8dc;max-width:340px;line-height:1.5;">
+            Tienes 20 segundos. Toca los corazones y evita las 💣.
+          </p>
+          <button type="button" class="boton" onclick="iniciarAtrapa()">Empezar partida</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODO 3: ROMPECABEZAS -->
+    <div class="panel" id="panel-puzle">
+      <div class="hud">
+        <div>Mes: <strong id="mes-puzle">Diciembre 2026</strong></div>
+        <div>Movimientos: <strong id="movimientos-puzle">0</strong></div>
+      </div>
+
+      <div class="puzle-wrap">
+        <div class="puzle-tablero" id="puzle-tablero" aria-label="Tablero del rompecabezas"></div>
+        <div class="puzle-controles">
+          <button type="button" class="boton" style="margin-top:0;" onclick="mezclarPuzle()">Mezclar</button>
+          <button type="button" class="boton boton-ghost" style="margin-top:0;" onclick="cambiarFotoPuzle()">Cambiar foto</button>
+          <button type="button" class="boton boton-ghost" style="margin-top:0;" onclick="togglePista()">Ver pista</button>
+        </div>
+        <img
+          id="puzle-pista"
+          class="puzle-pista"
+          src="foto/diciembre/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg"
+          alt="Referencia del puzle"
+        >
+        <p class="puzle-estado" id="puzle-estado"></p>
+      </div>
+    </div>
+
+    <!-- MODO 4: POU -->
+    <div class="panel" id="panel-pou">
+      <div class="pou-wrap">
+        <p class="pou-estado-txt" id="pou-estado-txt">¡Hola! Tócame o dame algo.</p>
+
+        <div class="pou-escenario">
+          <img
+            id="pou"
+            class="pou-img"
+            src="foto/mascota/pou.png"
+            alt="Mascota Pou"
+            onerror="this.src='foto/diciembre/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg'"
+          >
+        </div>
+
+        <div class="pou-barras">
+          <div>
+            <div class="pou-barra-fila"><span>Hambre</span><span id="v-hambre">80%</span></div>
+            <div class="pou-barra"><div id="b-hambre"></div></div>
+          </div>
+          <div>
+            <div class="pou-barra-fila"><span>Felicidad</span><span id="v-felicidad">80%</span></div>
+            <div class="pou-barra"><div id="b-felicidad"></div></div>
+          </div>
+          <div>
+            <div class="pou-barra-fila"><span>Energía</span><span id="v-energia">80%</span></div>
+            <div class="pou-barra"><div id="b-energia"></div></div>
+          </div>
+        </div>
+
+        <div class="pou-acciones">
+          <button type="button" class="boton" style="margin-top:0;" onclick="accionPou('comer')">🍎 Comer</button>
+          <button type="button" class="boton" style="margin-top:0;" onclick="accionPou('mimar')">💖 Mimar</button>
+          <button type="button" class="boton boton-ghost" style="margin-top:0;" onclick="accionPou('dormir')">💤 Dormir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// PESTAÑAS
+function cambiarTab(modo) {
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("activo", b.dataset.modo === modo);
+  });
+  ["test", "atrapa", "puzle", "pou"].forEach(m => {
+    document.getElementById("panel-" + m).classList.toggle("activo", m === modo);
+  });
+  if (modo !== "atrapa") detenerAtrapa();
+}
+
+// TEST DE PAREJA
+const preguntas = [
+  {
+    texto: "¿Qué día empezamos oficialmente a salir?",
+    opciones: ["1 de enero de 2026", "14 de febrero de 2026", "24 de diciembre de 2025", "5 de enero de 2026"],
+    correcta: 0
+  },
+  {
+    texto: "¿Dónde fue nuestra primera cita?",
+    opciones: ["En el cine", "En una cafetería", "Dando un paseo", "En un restaurante"],
+    correcta: 1
+  },
+  {
+    texto: "¿Cuál es mi comida favorita?",
+    opciones: ["Pizza", "Sushi", "Hamburguesa", "Pasta"],
+    correcta: 0
+  },
+  {
+    texto: "¿Quién dijo 'te quiero' primero?",
+    opciones: ["Tú", "Yo", "Los dos a la vez", "Ninguno, nos dio vergüenza"],
+    correcta: 1
+  },
+  {
+    texto: "¿Qué es lo que más me gusta de ti?",
+    opciones: ["Tu sonrisa", "Cómo me haces reír", "Tus abrazos", "¡Todo!"],
+    correcta: 3
+  }
+];
+
+let indice = 0;
+let aciertos = 0;
+
+function cargarPregunta() {
+  const actual = preguntas[indice];
+  document.getElementById("progreso").textContent = `Pregunta ${indice + 1} de ${preguntas.length}`;
+  document.getElementById("pregunta").textContent = actual.texto;
+  const cont = document.getElementById("opciones");
+  cont.innerHTML = "";
+  document.getElementById("btn-siguiente").style.display = "none";
+
+  actual.opciones.forEach((op, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opcion-btn";
+    btn.textContent = op;
+    btn.onclick = () => responder(btn, i);
+    cont.appendChild(btn);
+  });
+}
+
+function responder(btn, elegida) {
+  const correcta = preguntas[indice].correcta;
+  const botones = document.querySelectorAll(".opcion-btn");
+  botones.forEach(b => b.disabled = true);
+
+  if (elegida === correcta) {
+    btn.classList.add("bien");
+    aciertos++;
+  } else {
+    btn.classList.add("mal");
+    botones[correcta].classList.add("bien");
+  }
+
+  const btnSig = document.getElementById("btn-siguiente");
+  btnSig.textContent = indice === preguntas.length - 1 ? "Ver resultado" : "Siguiente";
+  btnSig.style.display = "inline-block";
+}
+
+function siguientePregunta() {
+  indice++;
+  if (indice < preguntas.length) {
+    cargarPregunta();
+  } else {
+    mostrarResultado();
+  }
+}
+
+function mostrarResultado() {
+  let mensaje = "";
+  if (aciertos === preguntas.length) {
+    mensaje = "¡Pleno total! Nos conoces a la perfección. Te has ganado un abrazo gigante (y una cena) ❤️";
+  } else if (aciertos >= preguntas.length / 2) {
+    mensaje = "¡Muy bien! Casi lo clavas, se nota que prestas atención a nuestra historia ✨";
+  } else {
+    mensaje = "¡Mmm, toca repasar! Tendremos que crear más recuerdos juntos para la revancha 😄";
+  }
+
+  document.getElementById("juego-test").innerHTML = `
+    <div class="progreso">Resultado final</div>
+    <div class="resultado-num">${aciertos} / ${preguntas.length}</div>
+    <p class="resultado-msg">${mensaje}</p>
+    <button type="button" class="boton" onclick="reiniciarTest()">Volver a jugar</button>
+  `;
+}
+
+function reiniciarTest() {
+  indice = 0;
+  aciertos = 0;
+  document.getElementById("juego-test").innerHTML = `
+    <div class="progreso" id="progreso"></div>
+    <h2 class="pregunta-txt" id="pregunta"></h2>
+    <div class="opciones" id="opciones"></div>
+    <button type="button" class="boton" id="btn-siguiente" style="display:none;" onclick="siguientePregunta()">Siguiente</button>
+  `;
+  cargarPregunta();
+}
+
+cargarPregunta();
+
+// MINIJUEGO ATRAPA CORAZONES
+const arena = document.getElementById("arena");
+const overlayArena = document.getElementById("overlay-arena");
+const msgArena = document.getElementById("msg-arena");
+const puntosEl = document.getElementById("puntos");
+const tiempoEl = document.getElementById("tiempo");
+const recordEl = document.getElementById("record");
+
+let record = Number(localStorage.getItem("record_corazones") || 0);
+recordEl.textContent = record;
+
+let puntos = 0;
+let tiempo = 20;
+let timerInterval = null;
+let spawnInterval = null;
+
+function limpiarObjetivos() {
+  arena.querySelectorAll(".objetivo").forEach(el => el.remove());
+}
+
+function detenerAtrapa() {
+  clearInterval(timerInterval);
+  clearInterval(spawnInterval);
+  timerInterval = null;
+  spawnInterval = null;
+  limpiarObjetivos();
+}
+
+function iniciarAtrapa() {
+  detenerAtrapa();
+  puntos = 0;
+  tiempo = 20;
+  puntosEl.textContent = puntos;
+  tiempoEl.textContent = tiempo;
+  overlayArena.classList.add("oculto");
+
+  spawnInterval = setInterval(crearObjetivo, 560);
+  timerInterval = setInterval(() => {
+    tiempo--;
+    tiempoEl.textContent = tiempo;
+    if (tiempo <= 0) finalizarAtrapa();
+  }, 1000);
+}
+
+function crearObjetivo() {
+  const esBomba = Math.random() < 0.22;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "objetivo";
+  btn.textContent = esBomba ? "💣" : (Math.random() < 0.25 ? "💖" : "❤️");
+
+  const pad = 36;
+  const x = pad + Math.random() * Math.max(40, arena.clientWidth - pad * 2);
+  const y = pad + Math.random() * Math.max(40, arena.clientHeight - pad * 2);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+
+  btn.onclick = () => {
+    if (esBomba) {
+      puntos = Math.max(0, puntos - 2);
+    } else {
+      puntos += btn.textContent === "💖" ? 2 : 1;
+    }
+    puntosEl.textContent = puntos;
+    btn.remove();
+  };
+
+  arena.appendChild(btn);
+  setTimeout(() => btn.remove(), 1450);
+}
+
+function finalizarAtrapa() {
+  detenerAtrapa();
+  if (puntos > record) {
+    record = puntos;
+    localStorage.setItem("record_corazones", String(record));
+    recordEl.textContent = record;
+    msgArena.textContent = `¡Nuevo récord! Has conseguido ${puntos} puntos ❤️`;
+  } else {
+    msgArena.textContent = `Tiempo terminado: ${puntos} puntos. ¿Superas tu récord?`;
+  }
+  overlayArena.classList.remove("oculto");
+}
+
+// ROMPECABEZAS 3x3
+const FOTOS_PUZLE = [
+  { mes: "Diciembre 2026", src: "foto/diciembre/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" },
+  { mes: "Enero 2026", src: "foto/enero/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" },
+  { mes: "Junio 2026", src: "foto/junio/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" },
+  { mes: "Agosto 2026", src: "foto/agosto/WhatsApp Image 2026-12-31 at 17.17.34 (1).jpeg" }
+];
+
+let indiceFotoPuzle = 0;
+let imagenCargada = true;
+const tableroEl = document.getElementById("puzle-tablero");
+const movimientosEl = document.getElementById("movimientos-puzle");
+const mesPuzleEl = document.getElementById("mes-puzle");
+const estadoPuzleEl = document.getElementById("puzle-estado");
+const pistaEl = document.getElementById("puzle-pista");
+
+let piezas = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+let movimientosPuzle = 0;
+let resueltoPuzle = false;
+
+function fotoActualPuzle() {
+  return FOTOS_PUZLE[indiceFotoPuzle];
+}
+
+function comprobarImagenPuzle(src) {
+  imagenCargada = true;
+  const img = new Image();
+  img.onload = () => {
+    imagenCargada = true;
+    renderPuzle();
+  };
+  img.onerror = () => {
+    imagenCargada = false;
+    renderPuzle();
+  };
+  img.src = src;
+}
+
+function esVecino(i, j) {
+  const fi = Math.floor(i / 3), ci = i % 3;
+  const fj = Math.floor(j / 3), cj = j % 3;
+  return Math.abs(fi - fj) + Math.abs(ci - cj) === 1;
+}
+
+function mezclarPuzle() {
+  piezas = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  let hueco = 8;
+  let anterior = -1;
+
+  for (let paso = 0; paso < 90; paso++) {
+    const vecinos = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(
+      idx => esVecino(idx, hueco) && idx !== anterior
+    );
+    const elegido = vecinos[Math.floor(Math.random() * vecinos.length)];
+    [piezas[hueco], piezas[elegido]] = [piezas[elegido], piezas[hueco]];
+    anterior = hueco;
+    hueco = elegido;
+  }
+
+  movimientosPuzle = 0;
+  resueltoPuzle = false;
+  movimientosEl.textContent = "0";
+  const actual = fotoActualPuzle();
+  mesPuzleEl.textContent = actual.mes;
+  pistaEl.src = actual.src;
+  estadoPuzleEl.textContent = "Toca una pieza junto al hueco para moverla.";
+  comprobarImagenPuzle(actual.src);
+  renderPuzle();
+}
+
+function cambiarFotoPuzle() {
+  indiceFotoPuzle = (indiceFotoPuzle + 1) % FOTOS_PUZLE.length;
+  mezclarPuzle();
+}
+
+function renderPuzle() {
+  const srcActual = fotoActualPuzle().src;
+  tableroEl.innerHTML = "";
+  piezas.forEach((valor, pos) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = valor === 8 ? "pieza hueco" : "pieza";
+
+    if (valor !== 8) {
+      if (imagenCargada) {
+        const col = valor % 3;
+        const fila = Math.floor(valor / 3);
+        btn.style.backgroundImage = `url("${srcActual}")`;
+        btn.style.backgroundPosition = `${col * 50}% ${fila * 50}%`;
+      } else {
+        btn.textContent = String(valor + 1);
+      }
+      btn.onclick = () => moverPieza(pos);
+    }
+
+    tableroEl.appendChild(btn);
+  });
+}
+
+function moverPieza(pos) {
+  if (resueltoPuzle) return;
+  const hueco = piezas.indexOf(8);
+  if (!esVecino(pos, hueco)) return;
+
+  [piezas[hueco], piezas[pos]] = [piezas[pos], piezas[hueco]];
+  movimientosPuzle++;
+  movimientosEl.textContent = String(movimientosPuzle);
+  renderPuzle();
+
+  if (piezas.every((v, i) => v === i)) {
+    resueltoPuzle = true;
+    estadoPuzleEl.textContent = `¡Completado en ${movimientosPuzle} movimientos! ❤️`;
+  }
+}
+
+function togglePista() {
+  pistaEl.classList.toggle("visible");
+}
+
+mezclarPuzle();
+
+// MASCOTA POU
+const pou = document.getElementById("pou");
+const pouEstadoTxt = document.getElementById("pou-estado-txt");
+
+let statsPou = JSON.parse(localStorage.getItem("pou_stats") || '{"hambre":80,"felicidad":80,"energia":80}');
+let durmiendoPou = false;
+
+function clampPou(n) { return Math.max(0, Math.min(100, n)); }
+
+function pintarPou() {
+  statsPou.hambre = clampPou(statsPou.hambre);
+  statsPou.felicidad = clampPou(statsPou.felicidad);
+  statsPou.energia = clampPou(statsPou.energia);
+
+  ["hambre", "felicidad", "energia"].forEach(k => {
+    document.getElementById("v-" + k).textContent = statsPou[k] + "%";
+    document.getElementById("b-" + k).style.width = statsPou[k] + "%";
+  });
+
+  pou.classList.toggle("dormido", durmiendoPou);
+  pou.classList.toggle("enfadado", !durmiendoPou && (statsPou.hambre < 25 || statsPou.felicidad < 25));
+  localStorage.setItem("pou_stats", JSON.stringify(statsPou));
+}
+
+function animarPou(clase, msg) {
+  pou.classList.remove("comer");
+  void pou.offsetWidth;
+  pou.classList.add(clase);
+  pouEstadoTxt.textContent = msg;
+  setTimeout(() => pou.classList.remove(clase), 950);
+}
+
+function accionPou(tipo) {
+  if (tipo === "comer") {
+    durmiendoPou = false;
+    statsPou.hambre += 22;
+    statsPou.energia -= 4;
+    animarPou("comer", "¡Ñam! Qué rico.");
+  } else if (tipo === "mimar") {
+    durmiendoPou = false;
+    statsPou.felicidad += 24;
+    animarPou("comer", "¡Te quiero mucho! ❤️");
+  } else if (tipo === "dormir") {
+    durmiendoPou = !durmiendoPou;
+    pouEstadoTxt.textContent = durmiendoPou ? "Zzz... durmiendo." : "¡Buenos días!";
+  }
+  pintarPou();
+}
+
+pou.addEventListener("click", () => accionPou("mimar"));
+
+setInterval(() => {
+  if (durmiendoPou) {
+    statsPou.energia += 5;
+    statsPou.hambre -= 2;
+  } else {
+    statsPou.hambre -= 2;
+    statsPou.felicidad -= 2;
+    statsPou.energia -= 2;
+  }
+  pintarPou();
+}, 12000);
+
+pintarPou();
+</script>
+
+</body>
+</html>
